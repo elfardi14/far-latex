@@ -122,6 +122,28 @@ footer{margin-top:auto;background:var(--navy);color:#B9CBE4;border-radius:44px 4
 .fade-enter-active,.fade-leave-active{transition:opacity .25s ease,transform .25s ease}
 .fade-enter-from{opacity:0;transform:translateY(10px)}
 .fade-leave-to{opacity:0}
+
+/* M3 Expressive audit pass: tokens, state layers, focus, motion, touch */
+:root{
+  --md-sys-shape-corner-medium:12px; --md-sys-shape-corner-large:16px;
+  --md-sys-shape-corner-extra-large:28px; --md-sys-shape-corner-full:9999px;
+  --md-motion-emphasized:cubic-bezier(.2,0,0,1);
+  --md-motion-decelerate:cubic-bezier(.05,.7,.1,1);
+}
+button,a{-webkit-tap-highlight-color:transparent}
+.nav-links button,.foot nav button{min-height:44px}
+.lang button{min-height:36px}
+.btn{min-height:52px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
+.card,.plan,.shots figure{border-radius:var(--md-sys-shape-corner-extra-large)}
+.card .ic,.contact-card .ic{border-radius:var(--md-sys-shape-corner-large)}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .hero-shot{transform:none}
+}
+@media (hover:none){.card:hover{transform:none;box-shadow:none}}
+.legal h2{border-inline-start:4px solid var(--gold);padding-inline-start:14px}
+::selection{background:var(--pale);color:var(--navy)}
 @media(max-width:860px){.hero-in{grid-template-columns:1fr;padding-top:52px;padding-bottom:48px}.hero-shot{transform:none}}
 @media(max-width:640px){
   body{overflow-x:hidden}
@@ -142,6 +164,7 @@ footer{margin-top:auto;background:var(--navy);color:#B9CBE4;border-radius:44px 4
   .grid,.shots,.plans{grid-template-columns:1fr}
   .card{padding:22px}
   .plan{padding:28px 24px}
+  .price{font-size:2rem}
   .legal{padding:40px 18px 20px}
   .legal h1{font-size:1.9rem}
   .contact-card{padding:24px 20px}
@@ -163,7 +186,7 @@ footer{margin-top:auto;background:var(--navy);color:#B9CBE4;border-radius:44px 4
   <div class="wrap nav">
     <div class="logo" @click="go('home')"><span class="logo-mark">F<b>Λ</b></span> FAR-Latex</div>
     <nav class="nav-links">
-      <button v-for="p in pages" :key="p" :class="{on:page===p}" @click="go(p)">{{ t.nav[p] }}</button>
+      <button v-for="p in pages" :key="p" :class="{on:page===p}" :aria-current="page===p ? 'page' : undefined" @click="go(p)">{{ t.nav[p] }}</button>
       <span class="lang">
         <button :class="{on:lang==='en'}" @click="setLang('en')">EN</button>
         <button :class="{on:lang==='fr'}" @click="setLang('fr')">FR</button>
