@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAR-Latex — LaTeX editor for Arabic & French</title>
+<meta name="description" content="FAR-Latex: a free LaTeX editor for Windows. Arabic and French in one document, no MiKTeX or TeX Live install.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#0E3566;--on-primary:#fff;--primary-container:#D7E3F8;--on-primary-container:#0A2140;--tertiary:#C9A227;--on-tertiary:#241A00;--tertiary-container:#F4E7BD;--on-tertiary-container:#4A3A00;--surface:#F7F9FC;--on-surface:#17222F;--variant:#44536A;--container:#EAF0F8;--container-high:#DCE7F4;--outline:#C3CFE0;--ease:cubic-bezier(.2,0,0,1)}
+*{box-sizing:border-box;margin:0}
+body{font-family:"Roboto Flex",system-ui,sans-serif;background:var(--surface);color:var(--on-surface);line-height:1.65}
+.wrap{max-width:1100px;margin:auto;padding:24px}
+header{display:flex;align-items:center;gap:14px;padding:10px 0 28px;flex-wrap:wrap}
+.logo{width:52px;height:52px;border-radius:16px;background:var(--tertiary);display:grid;place-items:center;font-weight:700;font-size:26px;color:var(--on-tertiary)}
+.brand{font-size:26px;font-weight:700;color:#0A2140}
+.chip{background:var(--tertiary-container);color:var(--on-tertiary-container);border-radius:9999px;padding:6px 16px;font-weight:600;font-size:14px}
+.lang{margin-left:auto;display:flex;background:var(--container);border-radius:9999px;padding:4px}
+.lang button{border:0;background:transparent;font:inherit;font-weight:600;padding:8px 20px;border-radius:9999px;cursor:pointer;color:var(--variant)}
+.lang button.on{background:var(--primary);color:#fff}
+.hero{text-align:center;padding:36px 0 10px}
+.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.2;font-weight:700}
+.gold{color:var(--tertiary)}
+.hero p{max-width:720px;margin:18px auto;color:var(--variant);font-size:19px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--primary);color:var(--on-primary);text-decoration:none;font-weight:700;font-size:19px;padding:18px 40px;border-radius:9999px;transition:transform .25s var(--ease);box-shadow:0 6px 20px rgba(14,53,102,.28)}
+.btn:hover{transform:translateY(-2px) scale(1.02)}
+.meta{margin-top:14px;color:var(--variant);font-size:15px}
+.shot{margin:44px 0;border-radius:48px;overflow:hidden;border:1px solid var(--outline);box-shadow:0 18px 50px rgba(10,33,64,.18)}
+.shot img{width:100%;display:block}
+h2{font-size:clamp(26px,4vw,38px);margin:54px 0 8px;text-align:center}
+.sub{text-align:center;color:var(--variant);margin-bottom:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--container);border-radius:28px;padding:26px;transition:transform .25s var(--ease),background .25s var(--ease)}
+.card:hover{transform:translateY(-4px);background:var(--container-high)}
+.card .ic{font-size:30px;margin-bottom:10px}
+.card h3{font-size:20px;margin-bottom:6px}
+.card p{color:var(--variant)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.gallery figure{border-radius:28px;overflow:hidden;border:1px solid var(--outline);background:#fff}
+.gallery img{width:100%;display:block}
+.gallery figcaption{padding:12px 16px;color:var(--variant);font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;counter-reset:s}
+.step{background:#fff;border:1px solid var(--outline);border-radius:28px;padding:24px}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--tertiary);color:var(--on-tertiary);font-weight:700;margin-bottom:12px}
+.cta{margin:60px 0;background:linear-gradient(135deg,#0A2140,#0E3566);color:#fff;border-radius:48px;padding:52px 28px;text-align:center}
+.cta .btn{background:var(--tertiary);color:var(--on-tertiary)}
+footer{text-align:center;color:var(--variant);padding:28px 0 40px;font-size:15px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="logo">L</div><div class="brand">FAR-Latex</div><span class="chip" data-en="Free — version 1.0.2" data-fr="Gratuit — version 1.0.2"></span>
+<div class="lang"><button id="b-en" class="on" onclick="setLang('en')">English</button><button id="b-fr" onclick="setLang('fr')">Français</button></div></header>
+
+<section class="hero">
+<h1 data-en="The LaTeX editor for Arabic &amp; French in <span class='gold'>one document</span>" data-fr="L'éditeur LaTeX pour l'arabe et le français dans <span class='gold'>un même document</span>"></h1>
+<p data-en="Write your thesis or article and compile it right on your computer — no MiKTeX or TeX Live to install. The engine is built in, common packages are ready, and any other package downloads once, then works offline." data-fr="Écrivez votre thèse ou votre article et compilez-le directement sur votre ordinateur — sans installer MiKTeX ni TeX Live. Le moteur est intégré, les paquets courants sont prêts, et tout autre paquet se télécharge une seule fois, puis fonctionne hors ligne."></p>
+<a class="btn" href="https://github.com/elfardi14/far-latex/releases/download/v1.0.2/FAR-Latex_1.0.2_x64-setup.exe" data-en="⬇ Download FAR-Latex for Windows" data-fr="⬇ Télécharger FAR-Latex pour Windows"></a>
+<div class="meta" data-en="Windows 10/11 • 27.4 MB • Completely free, no account, no password" data-fr="Windows 10/11 • 27,4 Mo • Entièrement gratuit, sans compte ni mot de passe"></div>
+</section>
+
+<div class="shot"><img src="assets/compile-1.jpg" alt="FAR-Latex compiling an article with TikZ, circuitikz and chemfig"></div>
+
+<h2 data-en="Why FAR-Latex?" data-fr="Pourquoi FAR-Latex ?"></h2>
+<p class="sub" data-en="Everything you need from the first minute" data-fr="Tout ce qu'il vous faut dès la première minute"></p>
+<div class="grid">
+<div class="card"><div class="ic">🌍</div><h3 data-en="Arabic + French" data-fr="Arabe + français"></h3><p data-en="Right-to-left Arabic text and French passages in the same document, with Arabic and French thesis, article and report templates." data-fr="Texte arabe de droite à gauche et passages en français dans le même document, avec des modèles de thèse en arabe et en français, d'article et de rapport."></p></div>
+<div class="card"><div class="ic">⚡</div><h3 data-en="No TeX installation" data-fr="Sans installer TeX"></h3><p data-en="The Tectonic engine is embedded in the app. Install and start compiling in under two minutes." data-fr="Le moteur Tectonic est intégré à l'application. Installez et compilez en moins de deux minutes."></p></div>
+<div class="card"><div class="ic">🎨</div><h3 data-en="Every package works" data-fr="Tous les paquets fonctionnent"></h3><p data-en="TikZ, pgfplots, circuitikz, chemfig, forest, tcolorbox and more — tested for real inside the app." data-fr="TikZ, pgfplots, circuitikz, chemfig, forest, tcolorbox et bien d'autres — testés pour de vrai dans l'application."></p></div>
+<div class="card"><div class="ic">📚</div><h3 data-en="References manager" data-fr="Gestion des références"></h3><p data-en="A .bib library inside the app, add by DOI or import from Zotero and Mendeley, insert \cite with autocomplete." data-fr="Une bibliothèque .bib dans l'application, ajout par DOI ou import depuis Zotero et Mendeley, insertion de \cite avec autocomplétion."></p></div>
+<div class="card"><div class="ic">🔁</div><h3 data-en="Two-way SyncTeX" data-fr="SyncTeX dans les deux sens"></h3><p data-en="Click in the PDF to jump to the source line, or from the editor to its place on the page." data-fr="Cliquez dans le PDF pour aller à la ligne source, ou depuis l'éditeur vers sa place dans la page."></p></div>
+<div class="card"><div class="ic">🔒</div><h3 data-en="Your documents stay yours" data-fr="Vos documents restent chez vous"></h3><p data-en="Everything is local on your computer. Your documents and references are never uploaded anywhere." data-fr="Tout est local sur votre ordinateur. Vos documents et vos références ne sont jamais envoyés nulle part."></p></div>
+</div>
+
+<h2 data-en="Real screenshots from the app" data-fr="Captures réelles de l'application"></h2>
+<p class="sub" data-en="Real compiling with advanced packages — diagrams, electric circuits, molecules and mind maps" data-fr="Compilation réelle avec des paquets avancés — schémas, circuits électriques, molécules et cartes mentales"></p>
+<div class="gallery">
+<figure><img src="assets/tikz.jpg" alt="TikZ diagram and pgfplots curve"><figcaption data-en="TikZ + pgfplots — diagram and y=x² curve" data-fr="TikZ + pgfplots — schéma et courbe y=x²"></figcaption></figure>
+<figure><img src="assets/compile-2.jpg" alt="Mind map and circular diagram"><figcaption data-en="TikZ mind map + smartdiagram + listings" data-fr="Carte mentale TikZ + smartdiagram + listings"></figcaption></figure>
+<figure><img src="assets/start.jpg" alt="Start screen and templates"><figcaption data-en="Start screen — ready templates in Arabic and French" data-fr="Écran de démarrage — modèles prêts en arabe et en français"></figcaption></figure>
+</div>
+
+<h2 data-en="Start in three steps" data-fr="Commencez en trois étapes"></h2>
+<p class="sub"></p>
+<div class="steps">
+<div class="step"><h3 data-en="Download and install" data-fr="Téléchargez et installez"></h3><p data-en="One 27.4 MB file. Windows may show a SmartScreen warning because the installer is unsigned — choose “More info”, then “Run anyway”." data-fr="Un seul fichier de 27,4 Mo. Windows peut afficher un avertissement SmartScreen car l'installateur n'est pas signé — choisissez « Informations complémentaires », puis « Exécuter quand même »."></p></div>
+<div class="step"><h3 data-en="Pick a template" data-fr="Choisissez un modèle"></h3><p data-en="Arabic or French thesis, article or report — or open an existing project folder." data-fr="Thèse en arabe ou en français, article ou rapport — ou ouvrez le dossier d'un projet existant."></p></div>
+<div class="step"><h3 data-en="Compile" data-fr="Compilez"></h3><p data-en="One button or Ctrl+Enter. Missing packages download once, then work offline." data-fr="Un bouton ou Ctrl+Entrée. Les paquets manquants se téléchargent une seule fois, puis fonctionnent hors ligne."></p></div>
+</div>
+
+<section class="cta">
+<h2 style="color:#fff;margin-top:0" data-en="Try it now — free" data-fr="Essayez-le maintenant — gratuitement"></h2>
+<p style="margin-bottom:24px;opacity:.85" data-en="Version 1.0.2 for Windows" data-fr="Version 1.0.2 pour Windows"></p>
+<a class="btn" href="https://github.com/elfardi14/far-latex/releases/download/v1.0.2/FAR-Latex_1.0.2_x64-setup.exe" data-en="⬇ Download FAR-Latex 1.0.2" data-fr="⬇ Télécharger FAR-Latex 1.0.2"></a>
+</section>
+
+<footer>FAR-Latex © 2026</footer>
+</div>
+<script>
+function setLang(l){
+  document.documentElement.lang=l;
+  document.getElementById('b-en').classList.toggle('on',l==='en');
+  document.getElementById('b-fr').classList.toggle('on',l==='fr');
+  document.querySelectorAll('[data-en]').forEach(e=>{e.innerHTML=e.dataset[l]});
+  try{localStorage.setItem('far-latex-lang',l)}catch(e){}
+}
+setLang((navigator.language||'en').toLowerCase().startsWith('fr')?'fr':'en');
+</script>
+</body>
+</html>
