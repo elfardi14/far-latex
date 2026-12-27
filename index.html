@@ -172,13 +172,18 @@ button,a{-webkit-tap-highlight-color:transparent}
   .foot{flex-direction:column;gap:16px}
   .copy{flex-direction:column;gap:4px}
 }
+
+.carousel{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 16px;scrollbar-width:thin}
+.carousel figure{flex:0 0 min(720px,88vw);scroll-snap-align:start;margin:0;border-radius:var(--md-sys-shape-corner-extra-large);overflow:hidden;background:#fff;box-shadow:0 10px 30px rgba(10,33,64,.14)}
+.carousel img{width:100%;display:block}
+.carousel figcaption{padding:12px 18px;font-weight:600}
 </style>
 </head>
 <body>
 <div id="fallback" style="font-family:system-ui,sans-serif;background:#0A2140;color:#fff;min-height:100vh;padding:56px 24px;text-align:center">
 <h1 style="font-size:2rem;line-height:1.2">FAR-Latex</h1>
 <p style="color:#C9D8EC;max-width:560px;margin:16px auto">Free offline LaTeX editor for Windows. Arabic RTL + French + English, embedded engine, bundled packages, references, Word import and explained errors — no TeX Live or MiKTeX install.</p>
-<p style="margin:26px 0"><a href="https://github.com/elfardi14/far-latex/releases/download/v1.0.2/FAR-Latex_1.0.2_x64-setup.exe" style="background:#C9A227;color:#0A2140;font-weight:800;padding:15px 30px;border-radius:999px;text-decoration:none;display:inline-block">⬇ Download for Windows</a></p>
+<p style="margin:26px 0"><a href="https://github.com/elfardi14/far-latex/releases/download/v2.0.0/FAR-Latex_2.0.0_x64-setup.exe" style="background:#C9A227;color:#0A2140;font-weight:800;padding:15px 30px;border-radius:999px;text-decoration:none;display:inline-block">⬇ Download FAR-Latex 2.0.0 for Windows (116 MB)</a></p>
 <p style="color:#93A9C6;font-size:.92rem">Free, no account, no password. If this page does not load fully, try disabling Brave Shields for this site or open it in a private window.</p>
 </div>
 <div id="app">
@@ -232,6 +237,13 @@ button,a{-webkit-tap-highlight-color:transparent}
       <figure><img src="assets/tikz.jpg" alt="TikZ"><figcaption>{{ t.shots.a }}</figcaption></figure>
       <figure><img src="assets/compile-2.jpg" alt="Packages"><figcaption>{{ t.shots.b }}</figcaption></figure>
       <figure><img src="assets/start.jpg" alt="Start screen"><figcaption>{{ t.shots.c }}</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>{{ t.carousel.title }}</h2>
+    <div class="carousel">
+      <figure v-for="(src,i) in carouselShots" :key="src"><img :src="src" :alt="t.carousel.items[i]" loading="lazy"><figcaption>{{ t.carousel.items[i] }}</figcaption></figure>
     </div>
   </section>
 
@@ -338,7 +350,7 @@ en:{
   hero:{badge:'Free · Windows · Works offline',title1:'Write LaTeX.',title2:'Skip the installation.',
     lead:'FAR-Latex is a complete LaTeX editor with its engine and the big essential packages built in. Install once, write your thesis or article — in Arabic, French or English — and compile offline from the first minute.',
     download:'Download for Windows',pricing:'See pricing',
-    small:'Free, no account, no password. The installer is not code-signed yet, so Windows SmartScreen may warn on first run.'},
+    small:'Version 2.0.0 · 116 MB · Free, no account, no password. The installer is not code-signed yet, so Windows SmartScreen may warn on first run (More info → Run anyway).'},
   features:{title:'Everything in one installer',sub:'No TeX Live, no MiKTeX, no editor to configure. The tools a researcher actually needs are already inside.',
     items:[
       {ic:'⚙️',h:'Embedded engine',p:'Tectonic (XeLaTeX-based) ships with the app. TikZ, pgfplots, tcolorbox, circuitikz, chemfig, biblatex, beamer and the other big packages are bundled — compile offline immediately.'},
@@ -352,6 +364,7 @@ en:{
       {ic:'🔄',h:'Silent updates',p:'Updates download and install by themselves from GitHub. Your documents never leave your PC.'}
     ]},
   shots:{title:'Real screenshots, real compiles',a:'TikZ diagram compiled in the app',b:'Twenty-plus packages in one article',c:'Start from a template or a folder'},
+  carousel:{title:'New in 2.0.0',items:['Start a new project without closing the current one','Several projects open side by side, each in its tab','biber included, version-pinned to biblatex','Visual equation editor with live preview','Visual table builder — paste from Excel or Word','Math and TikZ symbols palette']},
   honest:{title:'Honest limits',body:'Windows only for now. One engine (Tectonic/XeLaTeX-based), not a full TeX Live — rare packages download once, then work offline. No real-time collaboration: if you need several people editing the same document at once, Overleaf remains the right tool. FAR-Latex is for writing on your own machine, offline, without a subscription.'},
   pricing:{title:'Simple pricing',sub:'Writing and compiling stay free forever. Pro unlocks the advanced tools, for a one-time payment — no subscription.',
     free:{h:'Free',per:'forever',items:['Full editor and PDF preview','Embedded engine, bundled packages','Arabic RTL + French + English','Templates and explained errors','Silent updates']},
@@ -388,7 +401,7 @@ fr:{
   hero:{badge:'Gratuit · Windows · Fonctionne hors ligne',title1:'Écrivez en LaTeX.',title2:'Sans l\'installation.',
     lead:'FAR-Latex est un éditeur LaTeX complet avec son moteur et les grands paquets essentiels intégrés. Installez une fois, écrivez votre thèse ou votre article — en arabe, en français ou en anglais — et compilez hors ligne dès la première minute.',
     download:'Télécharger pour Windows',pricing:'Voir les tarifs',
-    small:'Gratuit, sans compte, sans mot de passe. L\'installateur n\'est pas encore signé, Windows SmartScreen peut donc afficher un avertissement au premier lancement.'},
+    small:'Version 2.0.0 · 116 Mo · Gratuit, sans compte, sans mot de passe. L\'installateur n\'est pas encore signé : Windows SmartScreen peut afficher un avertissement au premier lancement (Informations complémentaires → Exécuter quand même).'},
   features:{title:'Tout dans un seul installateur',sub:'Pas de TeX Live, pas de MiKTeX, pas d\'éditeur à configurer. Les outils dont un chercheur a vraiment besoin sont déjà dedans.',
     items:[
       {ic:'⚙️',h:'Moteur intégré',p:'Tectonic (basé sur XeLaTeX) est livré avec l\'application. TikZ, pgfplots, tcolorbox, circuitikz, chemfig, biblatex, beamer et les autres grands paquets sont inclus — compilez hors ligne immédiatement.'},
@@ -402,6 +415,7 @@ fr:{
       {ic:'🔄',h:'Mises à jour silencieuses',p:'Les mises à jour se téléchargent et s\'installent toutes seules depuis GitHub. Vos documents ne quittent jamais votre PC.'}
     ]},
   shots:{title:'Vraies captures, vraies compilations',a:'Schéma TikZ compilé dans l\'application',b:'Plus de vingt paquets dans un article',c:'Partez d\'un modèle ou d\'un dossier'},
+  carousel:{title:'Nouveautés de la 2.0.0',items:['Nouveau projet sans fermer le projet actuel','Plusieurs projets ouverts côte à côte, chacun dans son onglet','biber inclus, verrouillé avec biblatex','Éditeur visuel d\'équations avec aperçu en direct','Constructeur visuel de tableaux — collez depuis Excel ou Word','Palette de symboles mathématiques et TikZ']},
   honest:{title:'Limites honnêtes',body:'Windows uniquement pour le moment. Un seul moteur (basé sur Tectonic/XeLaTeX), pas un TeX Live complet — les paquets rares se téléchargent une fois, puis fonctionnent hors ligne. Pas de collaboration en temps réel : si plusieurs personnes doivent éditer le même document en même temps, Overleaf reste le bon outil. FAR-Latex sert à écrire sur sa propre machine, hors ligne, sans abonnement.'},
   pricing:{title:'Des tarifs simples',sub:'Écrire et compiler restent gratuits pour toujours. Pro débloque les outils avancés, pour un paiement unique — sans abonnement.',
     free:{h:'Gratuit',per:'pour toujours',items:['Éditeur complet et aperçu PDF','Moteur intégré, paquets inclus','Arabe RTL + français + anglais','Modèles et erreurs expliquées','Mises à jour silencieuses']},
@@ -444,7 +458,8 @@ createApp({
       lang,
       page: ['home','pricing','privacy','refund','terms','contact'].includes(page) ? page : 'home',
       pages:['home','pricing','privacy','refund','terms','contact'],
-      downloadUrl:'https://github.com/elfardi14/far-latex/releases/download/v1.0.2/FAR-Latex_1.0.2_x64-setup.exe'
+      downloadUrl:'https://github.com/elfardi14/far-latex/releases/download/v2.0.0/FAR-Latex_2.0.0_x64-setup.exe',
+      carouselShots:['assets/features/new-project.jpg','assets/features/two-projects.jpg','assets/features/biber.jpg','assets/features/equation.jpg','assets/features/table.jpg','assets/features/symbols.jpg']
     };
   },
   computed:{ t(){ return I18N[this.lang]; } },
