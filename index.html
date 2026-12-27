@@ -173,7 +173,7 @@ button,a{-webkit-tap-highlight-color:transparent}
   .copy{flex-direction:column;gap:4px}
 }
 
-.carousel{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 16px;scrollbar-width:thin}
+.carousel{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 16px;scrollbar-width:thin;scroll-behavior:smooth}
 .carousel figure{flex:0 0 min(720px,88vw);scroll-snap-align:start;margin:0;border-radius:var(--md-sys-shape-corner-extra-large);overflow:hidden;background:#fff;box-shadow:0 10px 30px rgba(10,33,64,.14)}
 .carousel img{width:100%;display:block}
 .carousel figcaption{padding:12px 18px;font-weight:600}
@@ -242,7 +242,7 @@ button,a{-webkit-tap-highlight-color:transparent}
 
   <section class="wrap">
     <h2>{{ t.carousel.title }}</h2>
-    <div class="carousel">
+    <div class="carousel" ref="carousel">
       <figure v-for="(src,i) in carouselShots" :key="src"><img :src="src" :alt="t.carousel.items[i]" loading="lazy"><figcaption>{{ t.carousel.items[i] }}</figcaption></figure>
     </div>
   </section>
@@ -465,9 +465,26 @@ createApp({
   computed:{ t(){ return I18N[this.lang]; } },
   methods:{
     go(p){ this.page=p; location.hash=p; window.scrollTo({top:0,behavior:'smooth'}); },
-    setLang(l){ this.lang=l; try{ localStorage.setItem('far-lang',l); }catch(e){} document.documentElement.lang=l; }
+    setLang(l){ this.lang=l; try{ localStorage.setItem('far-lang',l); }catch(e){} document.documentElement.lang=l; },
+    startCarousel(){
+      const el=this.$refs.carousel; if(!el) return;
+      if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      let paused=false, visible=false, idx=0;
+      const pause=()=>{paused=true;}; const resume=()=>{paused=false;};
+      el.addEventListener('pointerenter',pause); el.addEventListener('pointerleave',resume);
+      el.addEventListener('touchstart',pause,{passive:true});
+      el.addEventListener('touchend',()=>setTimeout(resume,4000),{passive:true});
+      el.addEventListener('focusin',pause); el.addEventListener('focusout',resume);
+      if('IntersectionObserver' in window){ new IntersectionObserver(e=>{visible=e[0].isIntersecting;},{threshold:.35}).observe(el); } else visible=true;
+      setInterval(()=>{
+        if(paused||!visible||document.hidden) return;
+        const figs=el.querySelectorAll('figure'); if(!figs.length) return;
+        idx=(idx+1)%figs.length;
+        el.scrollTo({left:figs[idx].offsetLeft-el.offsetLeft-2,behavior:'smooth'});
+      },3500);
+    }
   },
-  mounted(){ document.documentElement.lang=this.lang; const f=document.getElementById('fallback'); if(f) f.remove(); }
+  mounted(){ document.documentElement.lang=this.lang; const f=document.getElementById('fallback'); if(f) f.remove(); this.startCarousel(); }
 }).mount('#app');
 </script>
 </body>
