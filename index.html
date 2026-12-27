@@ -441,7 +441,7 @@ dialog p{margin:10px auto;font-weight:600}
   <a class="btn" href="https://github.com/elfardi14/far-latex/releases/download/v2.0.1/FAR-Latex_2.0.1_x64-setup.exe">Télécharger pour Windows (116 Mo)</a>
   <p>Gratuit, sans compte, sans mot de passe. L’installateur n’est pas encore signé.</p>
  </div>
- <img src="assets/compile-1.jpg" alt="FAR-Latex">
+ <img src="assets/v201/mdpi-compiled.jpg" alt="FAR-Latex 2.0.1 compiling an official MDPI template">
 </div>
 <div id="app" v-cloak>
  <a class="skip" href="#main" @click.prevent="$refs.main.focus()">{{u.skip}}</a>
@@ -707,7 +707,7 @@ en:{
       {ic:'history',h:'Version history',p:'Automatic local snapshots of your project. Compare and restore safely, never destructively.'},
       {ic:'refresh',h:'Silent updates',p:'Updates download and install by themselves from GitHub. Your documents never leave your PC.'}
     ]},
-  shots:{title:'Real screenshots, real compiles',a:'TikZ diagram compiled in the app',b:'Twenty-plus packages in one article',c:'Start from a template or a folder'},
+  shots:{title:'Real screenshots, real compiles',a:'Math symbols and TikZ drawings, one click away',b:'A Moroccan doctoral thesis, compiled in the app',c:'Official MDPI, IEEE and Elsevier templates'},
   carousel:{title:'New in 2.0.1',items:['Much lighter: 624 MB down to 307 MB after scrolling a 220-page thesis','Hardware-acceleration toggle in Settings','Official MDPI, IEEE and Elsevier templates, downloaded from the publishers and cached for offline use','New FAR Royal app and file icons','Several projects open side by side, each in its tab','biber included, version-pinned to biblatex']},
   diff:{title:'The difference, at a glance',sub:'Same LaTeX. A completely different start.',rows:[
     ['Installation','One installer, 116 MB. First PDF in about two minutes.','Nothing to install — but everything lives in the browser.','Several GB to download, then an editor to configure yourself.'],
@@ -765,7 +765,7 @@ fr:{
       {ic:'history',h:'Historique des versions',p:'Instantanés locaux automatiques de votre projet. Comparez et restaurez en sécurité, sans rien détruire.'},
       {ic:'refresh',h:'Mises à jour silencieuses',p:'Les mises à jour se téléchargent et s\'installent toutes seules depuis GitHub. Vos documents ne quittent jamais votre PC.'}
     ]},
-  shots:{title:'Vraies captures, vraies compilations',a:'Schéma TikZ compilé dans l\'application',b:'Plus de vingt paquets dans un article',c:'Partez d\'un modèle ou d\'un dossier'},
+  shots:{title:'Vraies captures, vraies compilations',a:'Symboles mathématiques et dessins TikZ en un clic',b:'Une thèse de doctorat marocaine compilée dans l\'application',c:'Modèles officiels MDPI, IEEE et Elsevier'},
   carousel:{title:'Nouveautés de la 2.0.1',items:['Beaucoup plus léger : de 624 Mo à 307 Mo après le défilement d\'une thèse de 220 pages','Interrupteur d\'accélération matérielle dans les réglages','Modèles officiels MDPI, IEEE et Elsevier, téléchargés chez les éditeurs et gardés pour le hors ligne','Nouvelles icônes FAR Royal pour l\'application et les fichiers','Plusieurs projets ouverts côte à côte, chacun dans son onglet','biber inclus, verrouillé avec biblatex']},
   diff:{title:'La différence, en un coup d\'œil',sub:'Le même LaTeX. Un départ complètement différent.',rows:[
     ['Installation','Un seul installateur, 116 Mo. Premier PDF en deux minutes environ.','Rien à installer — mais tout vit dans le navigateur.','Plusieurs Go à télécharger, puis un éditeur à configurer soi-même.'],
@@ -863,7 +863,7 @@ Vue.createApp({
   try{saved=localStorage.getItem('far-lang')}catch{}
   const lang=['en','fr'].includes(saved)?saved:(navigator.language.toLowerCase().startsWith('fr')?'fr':'en')
   return {lang,page:route(),pages,menu:false,slide:0,active:null,paused:motion.matches,hover:false,visible:false,mountains,hatch,
-   images:['features/two-projects','features/new-project','features/biber','features/equation','features/table','features/symbols','compile-1','tikz','compile-2','start'].map(f=>'assets/'+f+'.jpg'),
+   images:['features/two-projects','features/new-project','features/biber','features/equation','features/table','features/symbols','v201/mdpi-compiled','v201/symbols-tikz','v201/thesis-compiled','v201/official-templates'].map(f=>'assets/'+f+'.jpg'),
    downloadUrl:'https://github.com/elfardi14/far-latex/releases/download/v2.0.1/FAR-Latex_2.0.1_x64-setup.exe'}
  },
  computed:{
