@@ -144,6 +144,18 @@ button,a{-webkit-tap-highlight-color:transparent}
 @media (hover:none){.card:hover{transform:none;box-shadow:none}}
 .legal h2{border-inline-start:4px solid var(--gold);padding-inline-start:14px}
 ::selection{background:var(--pale);color:var(--navy)}
+
+/* Difference section — gold, like the Download button */
+.diff{background:linear-gradient(160deg,#E3BE3F,var(--gold) 55%,#B8911F);color:var(--navy);border-radius:36px;margin:24px auto;padding-top:52px;padding-bottom:52px}
+.diff h2{color:var(--navy)}
+.diff .sub{color:rgba(10,33,64,.82)}
+.diff-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:14px;margin-top:30px}
+.diff-grid>div{background:rgba(255,255,255,.55);border-radius:20px;padding:18px 20px;font-size:.95rem;line-height:1.45}
+.diff-grid .head{background:var(--navy);color:#fff;font-weight:800;font-size:1rem}
+.diff-grid .head.ours{background:#fff;color:var(--navy);box-shadow:0 10px 26px rgba(10,33,64,.25)}
+.diff-grid .row-label{font-weight:800;background:rgba(255,255,255,.35)}
+.diff-grid .ours-cell{background:rgba(255,255,255,.92);font-weight:700;box-shadow:0 8px 22px rgba(10,33,64,.18)}
+@media(max-width:860px){.diff{border-radius:28px;padding-top:38px;padding-bottom:38px}.diff-grid{grid-template-columns:1fr 1fr}.diff-grid .row-label{grid-column:1/-1}}
 @media(max-width:860px){.hero-in{grid-template-columns:1fr;padding-top:52px;padding-bottom:48px}.hero-shot{transform:none}}
 @media(max-width:640px){
   body{overflow-x:hidden}
@@ -244,6 +256,24 @@ button,a{-webkit-tap-highlight-color:transparent}
     <h2>{{ t.carousel.title }}</h2>
     <div class="carousel" ref="carousel">
       <figure v-for="(src,i) in carouselShots" :key="src"><img :src="src" :alt="t.carousel.items[i]" loading="lazy"><figcaption>{{ t.carousel.items[i] }}</figcaption></figure>
+    </div>
+  </section>
+
+
+  <section class="diff wrap">
+    <h2>{{ t.diff.title }}</h2>
+    <p class="sub">{{ t.diff.sub }}</p>
+    <div class="diff-grid">
+      <div class="head"></div>
+      <div class="head ours">FAR-Latex</div>
+      <div class="head">Overleaf</div>
+      <div class="head">TeX Live + editor</div>
+      <template v-for="row in t.diff.rows" :key="row[0]">
+        <div class="row-label">{{ row[0] }}</div>
+        <div class="ours-cell">{{ row[1] }}</div>
+        <div>{{ row[2] }}</div>
+        <div>{{ row[3] }}</div>
+      </template>
     </div>
   </section>
 
@@ -365,6 +395,13 @@ en:{
     ]},
   shots:{title:'Real screenshots, real compiles',a:'TikZ diagram compiled in the app',b:'Twenty-plus packages in one article',c:'Start from a template or a folder'},
   carousel:{title:'New in 2.0.0',items:['Start a new project without closing the current one','Several projects open side by side, each in its tab','biber included, version-pinned to biblatex','Visual equation editor with live preview','Visual table builder — paste from Excel or Word','Math and TikZ symbols palette']},
+  diff:{title:'The difference, at a glance',sub:'Same LaTeX. A completely different start.',rows:[
+    ['Installation','One installer, 116 MB. First PDF in about two minutes.','Nothing to install — but everything lives in the browser.','Several GB to download, then an editor to configure yourself.'],
+    ['Internet','Works fully offline. Your thesis stays on your machine.','Needs a connection to write and compile.','Offline, once the long installation is done.'],
+    ['Arabic + French','Right-to-left Arabic and French in the same document, from the first minute.','Arabic is possible, but painful to set up.','Possible, after configuring fonts and packages yourself.'],
+    ['Price','Free. Pro, when it comes, is a one-time payment.','Subscription, every month, every year.','Free, paid for in installation and configuration time.'],
+    ['Errors','Explained in plain language, with the line and a jump button.','Raw log, mostly.','Raw log, mostly.']
+  ]},
   honest:{title:'Honest limits',body:'Windows only for now. One engine (Tectonic/XeLaTeX-based), not a full TeX Live — rare packages download once, then work offline. No real-time collaboration: if you need several people editing the same document at once, Overleaf remains the right tool. FAR-Latex is for writing on your own machine, offline, without a subscription.'},
   pricing:{title:'Simple pricing',sub:'Writing and compiling stay free forever. Pro unlocks the advanced tools, for a one-time payment — no subscription.',
     free:{h:'Free',per:'forever',items:['Full editor and PDF preview','Embedded engine, bundled packages','Arabic RTL + French + English','Templates and explained errors','Silent updates']},
@@ -416,6 +453,13 @@ fr:{
     ]},
   shots:{title:'Vraies captures, vraies compilations',a:'Schéma TikZ compilé dans l\'application',b:'Plus de vingt paquets dans un article',c:'Partez d\'un modèle ou d\'un dossier'},
   carousel:{title:'Nouveautés de la 2.0.0',items:['Nouveau projet sans fermer le projet actuel','Plusieurs projets ouverts côte à côte, chacun dans son onglet','biber inclus, verrouillé avec biblatex','Éditeur visuel d\'équations avec aperçu en direct','Constructeur visuel de tableaux — collez depuis Excel ou Word','Palette de symboles mathématiques et TikZ']},
+  diff:{title:'La différence, en un coup d\'œil',sub:'Le même LaTeX. Un départ complètement différent.',rows:[
+    ['Installation','Un seul installateur, 116 Mo. Premier PDF en deux minutes environ.','Rien à installer — mais tout vit dans le navigateur.','Plusieurs Go à télécharger, puis un éditeur à configurer soi-même.'],
+    ['Internet','Fonctionne entièrement hors ligne. Votre thèse reste sur votre machine.','Connexion nécessaire pour écrire et compiler.','Hors ligne, une fois la longue installation terminée.'],
+    ['Arabe + français','Arabe de droite à gauche et français dans le même document, dès la première minute.','L\'arabe est possible, mais pénible à configurer.','Possible, après avoir configuré polices et paquets soi-même.'],
+    ['Prix','Gratuit. Le Pro, quand il arrivera, sera un paiement unique.','Abonnement, chaque mois, chaque année.','Gratuit, payé en temps d\'installation et de configuration.'],
+    ['Erreurs','Expliquées en langage simple, avec la ligne et un bouton pour y aller.','Le journal brut, la plupart du temps.','Le journal brut, la plupart du temps.']
+  ]},
   honest:{title:'Limites honnêtes',body:'Windows uniquement pour le moment. Un seul moteur (basé sur Tectonic/XeLaTeX), pas un TeX Live complet — les paquets rares se téléchargent une fois, puis fonctionnent hors ligne. Pas de collaboration en temps réel : si plusieurs personnes doivent éditer le même document en même temps, Overleaf reste le bon outil. FAR-Latex sert à écrire sur sa propre machine, hors ligne, sans abonnement.'},
   pricing:{title:'Des tarifs simples',sub:'Écrire et compiler restent gratuits pour toujours. Pro débloque les outils avancés, pour un paiement unique — sans abonnement.',
     free:{h:'Gratuit',per:'pour toujours',items:['Éditeur complet et aperçu PDF','Moteur intégré, paquets inclus','Arabe RTL + français + anglais','Modèles et erreurs expliquées','Mises à jour silencieuses']},
