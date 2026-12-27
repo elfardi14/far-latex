@@ -708,7 +708,7 @@ en:{
       {ic:'refresh',h:'Silent updates',p:'Updates download and install by themselves from GitHub. Your documents never leave your PC.'}
     ]},
   shots:{title:'Real screenshots, real compiles',a:'Math symbols and TikZ drawings, one click away',b:'A Moroccan doctoral thesis, compiled in the app',c:'Official MDPI, IEEE and Elsevier templates'},
-  carousel:{title:'New in 2.0.1',items:['Much lighter: 624 MB down to 307 MB after scrolling a 220-page thesis','Hardware-acceleration toggle in Settings','Official MDPI, IEEE and Elsevier templates, downloaded from the publishers and cached for offline use','New FAR Royal app and file icons','Several projects open side by side, each in its tab','biber included, version-pinned to biblatex']},
+  carousel:{title:'See it in action',items:['Several projects open side by side, each in its tab','Start a new project without closing the current one','biber included, version-pinned to biblatex','Visual equation editor with live preview','Visual table builder, no code to write','Math symbols and TikZ elements, one click away']},
   diff:{title:'The difference, at a glance',sub:'Same LaTeX. A completely different start.',rows:[
     ['Installation','One installer, 116 MB. First PDF in about two minutes.','Nothing to install — but everything lives in the browser.','Several GB to download, then an editor to configure yourself.'],
     ['Internet','Works fully offline. Your thesis stays on your machine.','Needs a connection to write and compile.','Offline, once the long installation is done.'],
@@ -766,7 +766,7 @@ fr:{
       {ic:'refresh',h:'Mises à jour silencieuses',p:'Les mises à jour se téléchargent et s\'installent toutes seules depuis GitHub. Vos documents ne quittent jamais votre PC.'}
     ]},
   shots:{title:'Vraies captures, vraies compilations',a:'Symboles mathématiques et dessins TikZ en un clic',b:'Une thèse de doctorat marocaine compilée dans l\'application',c:'Modèles officiels MDPI, IEEE et Elsevier'},
-  carousel:{title:'Nouveautés de la 2.0.1',items:['Beaucoup plus léger : de 624 Mo à 307 Mo après le défilement d\'une thèse de 220 pages','Interrupteur d\'accélération matérielle dans les réglages','Modèles officiels MDPI, IEEE et Elsevier, téléchargés chez les éditeurs et gardés pour le hors ligne','Nouvelles icônes FAR Royal pour l\'application et les fichiers','Plusieurs projets ouverts côte à côte, chacun dans son onglet','biber inclus, verrouillé avec biblatex']},
+  carousel:{title:'En action',items:['Plusieurs projets ouverts côte à côte, chacun dans son onglet','Nouveau projet sans fermer celui en cours','biber inclus, verrouillé avec biblatex','Éditeur visuel d\'équations avec aperçu en direct','Constructeur visuel de tableaux, sans écrire de code','Symboles mathématiques et éléments TikZ en un clic']},
   diff:{title:'La différence, en un coup d\'œil',sub:'Le même LaTeX. Un départ complètement différent.',rows:[
     ['Installation','Un seul installateur, 116 Mo. Premier PDF en deux minutes environ.','Rien à installer — mais tout vit dans le navigateur.','Plusieurs Go à télécharger, puis un éditeur à configurer soi-même.'],
     ['Internet','Fonctionne entièrement hors ligne. Votre thèse reste sur votre machine.','Connexion nécessaire pour écrire et compiler.','Hors ligne, une fois la longue installation terminée.'],
@@ -869,7 +869,7 @@ Vue.createApp({
  computed:{
   t(){return I18N[this.lang]},u(){return UI[this.lang]},current(){return this.t[this.page]},
   shots(){const s=this.t.shots;return [this.u.compiled,s.a,s.b,s.c]},
-  captions(){const [project,tabs,...rest]=this.t.carousel.items;return [tabs,project,...rest,...this.shots]},
+  captions(){return [...this.t.carousel.items,...this.shots]},
   products(){return ['FAR-Latex','Overleaf','TeX Live + '+this.u.editor]},
   contacts(){const c=this.t.contact;return [['mail',c.email,'elfardi.yahya@gmail.com','mailto:elfardi.yahya@gmail.com'],['code','GitHub','github.com/elfardi14/far-latex','https://github.com/elfardi14/far-latex'],['clock',c.reply,c.replyBody]]}
  },
